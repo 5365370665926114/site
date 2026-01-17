@@ -1,0 +1,147 @@
+<Window x:Class="MassVideoEditor.UI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Mass Video Editor" Height="800" Width="1000" WindowStartupLocation="CenterScreen">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Top Section: Input/Output -->
+        <GroupBox Header="1. Seleção de Pastas" Grid.Row="0" Margin="5">
+            <StackPanel>
+                <Grid Margin="5">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBox Text="{Binding InputPath, UpdateSourceTrigger=PropertyChanged}" Grid.Column="0" Margin="2"/>
+                    <Button Content="..." Command="{Binding BrowseInputCommand}" Grid.Column="1" Width="30" Margin="2"/>
+                </Grid>
+                <Grid Margin="5">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBox Text="{Binding OutputPath, UpdateSourceTrigger=PropertyChanged}" Grid.Column="0" Margin="2"/>
+                    <Button Content="..." Command="{Binding BrowseOutputCommand}" Grid.Column="1" Width="30" Margin="2"/>
+                </Grid>
+                <Button Content="Escanear Arquivos" Command="{Binding ScanFilesCommand}" HorizontalAlignment="Left" Margin="5" Padding="10,5"/>
+            </StackPanel>
+        </GroupBox>
+
+        <!-- Middle Section: Operations & Files -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="2*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- File List -->
+            <GroupBox Header="Arquivos Encontrados" Grid.Column="0" Margin="5">
+                <ListBox ItemsSource="{Binding FoundFiles}" Margin="5"/>
+            </GroupBox>
+
+            <!-- Operations -->
+            <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" Margin="5">
+                <StackPanel>
+                    <GroupBox Header="2. Operações de Edição">
+                        <StackPanel>
+                            <!-- Cut -->
+                            <CheckBox Content="Cortar em Segmentos" IsChecked="{Binding IsCutEnabled}"/>
+                            <StackPanel Orientation="Horizontal" Margin="20,5">
+                                <TextBlock Text="Duração (s):" VerticalAlignment="Center"/>
+                                <TextBox Text="{Binding CutSegmentDuration}" Width="60" Margin="5,0"/>
+                            </StackPanel>
+
+                            <!-- Image Overlay -->
+                            <CheckBox Content="Adicionar Imagem (Overlay)" IsChecked="{Binding IsImageOverlayEnabled}" Margin="0,10,0,0"/>
+                            <StackPanel Margin="20,5">
+                                <Grid>
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <TextBox Text="{Binding ImageOverlayPath}" Grid.Column="0"/>
+                                    <Button Content="..." Grid.Column="1" Width="30"/>
+                                </Grid>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Posição:"/>
+                                    <ComboBox SelectedItem="{Binding ImageOverlayPosition}" Width="120" Margin="5,0"/>
+                                    <TextBlock Text="Escala (%):"/>
+                                    <TextBox Text="{Binding ImageOverlayScale}" Width="60" Margin="5,0"/>
+                                </StackPanel>
+                            </StackPanel>
+
+                            <!-- PiP -->
+                            <CheckBox Content="Inserir Vídeo (PiP)" IsChecked="{Binding IsPipEnabled}" Margin="0,10,0,0"/>
+                            <StackPanel Margin="20,5">
+                                <Grid>
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <TextBox Text="{Binding PipVideoPath}" Grid.Column="0"/>
+                                    <Button Content="..." Grid.Column="1" Width="30"/>
+                                </Grid>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Início (s):"/>
+                                    <TextBox Text="{Binding PipStartTime}" Width="60" Margin="5,0"/>
+                                    <CheckBox Content="Misturar Áudio" IsChecked="{Binding PipMixAudio}" Margin="10,0,0,0"/>
+                                </StackPanel>
+                            </StackPanel>
+
+                            <!-- Text Watermark -->
+                            <CheckBox Content="Adicionar Texto" IsChecked="{Binding IsTextWatermarkEnabled}" Margin="0,10,0,0"/>
+                            <StackPanel Margin="20,5">
+                                <TextBox Text="{Binding WatermarkText}" />
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Fonte:"/>
+                                    <TextBox Text="{Binding WatermarkFont}" Width="120" Margin="5,0"/>
+                                    <TextBlock Text="Tamanho:"/>
+                                    <TextBox Text="{Binding WatermarkFontSize}" Width="60" Margin="5,0"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+                    </GroupBox>
+
+                    <!-- Pipeline Controls -->
+                    <GroupBox Header="3. Pipeline" Margin="0,10,0,0">
+                        <StackPanel Orientation="Horizontal">
+                            <Button Content="Importar Pipeline" Command="{Binding ImportPipelineCommand}" Margin="5"/>
+                            <Button Content="Exportar Pipeline" Command="{Binding ExportPipelineCommand}" Margin="5"/>
+                        </StackPanel>
+                    </GroupBox>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+
+        <!-- Bottom Section: Progress & Logs -->
+        <Grid Grid.Row="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Center" Margin="5">
+                <Button Content="Iniciar Processamento" Command="{Binding StartCommand}" Padding="20,10" Margin="5"/>
+                <Button Content="Cancelar" Command="{Binding CancelCommand}" Padding="20,10" Margin="5"/>
+            </StackPanel>
+
+            <StackPanel Grid.Row="1" Margin="5">
+                <TextBlock Text="{Binding CurrentFileStatus}" FontWeight="Bold"/>
+                <ProgressBar Value="{Binding OverallProgress}" Height="20" Margin="0,5"/>
+            </StackPanel>
+
+            <GroupBox Header="Logs" Grid.Row="2" Margin="5">
+                <ListView ItemsSource="{Binding Logs}" Margin="5">
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn Header="Timestamp" DisplayMemberBinding="{Binding}" Width="Auto"/>
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+            </GroupBox>
+        </Grid>
+    </Grid>
+</Window>
