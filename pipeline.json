@@ -1,0 +1,34 @@
+{
+  "Operations": [
+    {
+      "SegmentDurationSeconds": 10.0,
+      "$type": "cut"
+    },
+    {
+      "ImagePath": "C:\\Users\\Public\\Pictures\\Sample Pictures\\Chrysanthemum.jpg",
+      "Position": 3,
+      "CustomX": 10,
+      "CustomY": 10,
+      "ScalePercent": 15.0,
+      "Opacity": 0.7,
+      "StartTimeSeconds": 2.0,
+      "EndTimeSeconds": -1.0,
+      "$type": "imageOverlay"
+    },
+    {
+      "Text": "Meu Vídeo",
+      "FontName": "Arial",
+      "FontColor": "yellow@0.9",
+      "FontSize": 32,
+      "Position": 2,
+      "CustomX": 10,
+      "CustomY": 10,
+      "StartTimeSeconds": 0.0,
+      "EndTimeSeconds": 5.0,
+      "$type": "textWatermark"
+    }
+  ],
+  "PreferCopy": false,
+  "OutputCodec": "libx264",
+  "OutputAudioCodec": "aac"
+}
